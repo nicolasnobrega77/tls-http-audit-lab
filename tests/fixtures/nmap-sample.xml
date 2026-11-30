@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -Pn -p 443 localhost" version="7.94">
+  <host>
+    <address addr="127.0.0.1" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="Example TLS service" version="1.0"/>
+        <script id="ssl-cert" output="Subject: commonName=localhost"/>
+        <script id="tls-alpn" output="h2; http/1.1"/>
+      </port>
+    </ports>
+  </host>
+</nmaprun>
+

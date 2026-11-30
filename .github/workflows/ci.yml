@@ -9,5 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: bash -n scripts/audit-tls.sh
-      - run: shellcheck scripts/audit-tls.sh
+      - name: Install Nmap for command validation
+        run: sudo apt-get update && sudo apt-get install --yes nmap
+      - run: bash -n scripts/*.sh
+      - run: shellcheck scripts/*.sh
+      - run: python3 tests/test_summarize_nmap.py
+      - run: ./scripts/audit-nmap.sh --profile all --dry-run || test $? -eq 2
+      - run: CONFIRM_ACTIVE_NSE=YES ./scripts/audit-nmap.sh --profile all --dry-run

@@ -1,8 +1,11 @@
 output/
+*.nmap
+*.gnmap
+*.xml
+!tests/fixtures/*.xml
 *.pem
 *.key
 *.p12
 *.pfx
 *.log
 .env
-
